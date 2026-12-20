@@ -1,0 +1,19 @@
+{
+  "name": "stream-deck-quartet",
+  "version": "2.1.0",
+  "private": true,
+  "description": "Meridian, Afterglow, Atlas and Prism for the Stream Deck + XL",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node tools/test.cjs",
+    "build": "python3 tools/build.py",
+    "preview": "node tools/preview.cjs"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "ws": "8.23.4"
+  },
+  "license": "MIT"
+}

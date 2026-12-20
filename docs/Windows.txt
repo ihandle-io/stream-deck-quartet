@@ -1,0 +1,30 @@
+QUARTET   /   PUBLIC BETA 2.1.0   /   WINDOWS 11 x64
+Elgato Stream Deck + XL   ·   36 keys and six dials
+
+BEFORE YOU INSTALL
+
+Use Stream Deck 8 or later and .NET Framework 4.8 or later. The custom Windows executables ship precompiled and unsigned. Windows or organizational policy may block them. Use your standard account and keep security protections enabled. If blocked, skip the affected feature or consult your administrator. See PRIVACY.md for permissions, local files and network requests.
+
+The Windows packages were developed and checked on a Mac. Live audio, UI automation, calendar integration, media controls and physical Deck behavior still need verification on a Windows PC.
+
+INSTALL
+
+1. Back up your current profiles in Stream Deck. Installing an existing plugin ID updates it for every profile that uses it.
+2. Extract the ZIP. Open all four .streamDeckPlugin files and confirm each installation in Stream Deck.
+3. Open Quartet.streamDeckProfile and select Quartet · Windows on your Stream Deck + XL.
+4. Press the bottom-right key four times to try Meridian → Afterglow → Atlas → Prism → Meridian. The middle key in Meridian’s bottom row opens the Codex page. Press it again to return.
+
+ON MERIDIAN
+
+• Turn the first five dials to adjust your mic, output, active app, Slack and Chrome. Press to toggle mute. Verify your actual mic before a call. Dial 6 controls a timer. See Guides/audio-metrics.md for audio targets, optional temperature providers and PresentMon FPS.
+• Tap Date. Turn dial 2 to zoom, dial 5 to select events and dial 6 to move through time. Tap a date and then an hour. Back returns home.
+• Press Link events to open the local import folder. Add an .ics export, then reopen the calendar. Event titles appear as Busy by default. Dates, times and colors remain visible. See Guides/calendar-windows.md for optional classic Outlook integration.
+• Hold a city to open its calendar. Tap it for a skyline. The five middle keys in the bottom row control media. From left to right they show player info on the dials, select the previous track, play or pause, select the next track and change repeat. Any other physical key exits the skyline. See Guides/media.md.
+• Tap a reading for its history. Turn dial 2 to zoom and dial 6 to inspect. Press a graph key to exit.
+• Tap a weather key for the forecast or hold to switch days. Forecast data comes from Open-Meteo and CAMS. See Guides/settings.md to change the default location from Berlin. The PC shortcut opens MSN Weather for Berlin unless you supply a weather.lnk override.
+• Markets use your own local JSON snapshot. Google News RSS is off by default. See Guides/markets.md.
+• ChatGPT and Codex controls depend on the desktop app’s accessible controls. Recap prepares a draft. Holding it replaces the clipboard. Usage requires a signed-in Codex CLI. Do Not Disturb opens Settings and tries the visible toggle. See Guides/windows-controls.md.
+
+OTHER PAGES
+
+Play a key on Afterglow. Press dial 5 for Stage or dial 2 to record the instrument. Stage requires the Microsoft Edge WebView2 x64 runtime. In Atlas, press dial 6 to animate time. In Prism, pick a print, press dial 1 for preview and use Save for PNG and SVG or hold for GIF. See Guides/creative-windows.md.

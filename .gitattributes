@@ -1,0 +1,22 @@
+* text=auto eol=lf
+*.streamDeckProfile binary
+*.shortcut binary
+*.wasm binary
+*.gz binary
+*.bin binary
+*.png binary
+*.gif binary
+*.exe binary
+*.dll binary
+**/MacChat binary
+**/Proof binary
+**/Stage binary
+**/Synth binary
+**/MacOS/Events binary
+# Keep the signed app bundle byte-for-byte identical on every checkout.
+**/Meridian[[:space:]]Calendar.app/** -text
+
+# The distributed license files are part of the reproducible plugin archives.
+*LICENSE.txt -text
+
+**/media-mac-player binary

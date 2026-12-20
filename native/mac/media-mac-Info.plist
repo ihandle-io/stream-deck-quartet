@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleIdentifier</key><string>com.danieltostes.meridian.media</string>
+  <key>CFBundleName</key><string>Meridian Media</string>
+  <key>CFBundleExecutable</key><string>media-mac-player</string>
+  <key>NSAppleEventsUsageDescription</key><string>Meridian controls playback in the running music app you select and displays the current song and artist on Stream Deck.</string>
+</dict>
+</plist>

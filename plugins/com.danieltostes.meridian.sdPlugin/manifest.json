@@ -1,0 +1,959 @@
+{
+  "Name": "Meridian",
+  "UUID": "com.danieltostes.meridian",
+  "Version": "2.1.0.0",
+  "Author": "Daniel Tostes",
+  "Category": "Meridian",
+  "CategoryIcon": "images/category",
+  "Icon": "images/plugin",
+  "CodePath": "plugin.js",
+  "Description": "Computer dashboard, zoomable calendar, animated city clocks, interactive market and system charts, media playback and forecasts by Open-Meteo and CAMS.",
+  "SDKVersion": 3,
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "OS": [
+    {
+      "Platform": "mac",
+      "MinimumVersion": "14"
+    },
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Nodejs": {
+    "Version": "24"
+  },
+  "Actions": [
+    {
+      "Name": "CPU load",
+      "UUID": "com.danieltostes.meridian.cpu",
+      "Tooltip": "Tap for the full-deck history. Turn dial 2 for the range and dial 6 to review. Hold this key for Activity Monitor.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Memory used",
+      "UUID": "com.danieltostes.meridian.ram",
+      "Tooltip": "Tap for the full-deck history. Turn dial 2 for the range and dial 6 to review. Hold this key for Activity Monitor.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "GPU load",
+      "UUID": "com.danieltostes.meridian.gpu",
+      "Tooltip": "Tap for the full-deck history. Turn dial 2 for the range and dial 6 to review. Hold this key for Activity Monitor.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "CPU temperature",
+      "UUID": "com.danieltostes.meridian.cputemp",
+      "Tooltip": "Tap for the full-deck history. Turn dial 2 for the range and dial 6 to review. Hold this key for Activity Monitor.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "GPU temperature",
+      "UUID": "com.danieltostes.meridian.gputemp",
+      "Tooltip": "Tap for the full-deck history. Turn dial 2 for the range and dial 6 to review. Hold this key for Activity Monitor.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Game FPS and battery",
+      "UUID": "com.danieltostes.meridian.fps",
+      "Tooltip": "Tap for the full-deck history. Turn dial 2 for the range and dial 6 to review. Hold this key for Activity Monitor.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Download Mbps",
+      "UUID": "com.danieltostes.meridian.down",
+      "Tooltip": "Tap for the full-deck history. Turn dial 2 for the range and dial 6 to review. Hold this key for Activity Monitor.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Upload Mbps",
+      "UUID": "com.danieltostes.meridian.up",
+      "Tooltip": "Tap for the full-deck history. Turn dial 2 for the range and dial 6 to review. Hold this key for Activity Monitor.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Mac and power",
+      "UUID": "com.danieltostes.meridian.mac",
+      "Tooltip": "Tap for the full-deck history. Turn dial 2 for the range and dial 6 to review. Hold this key for Activity Monitor.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "EUR/BRL",
+      "UUID": "com.danieltostes.meridian.eur",
+      "Tooltip": "Tap for the chart. Turn dial 2 to change the range. Hold briefly for conversion or details, or hold 1.6 seconds for the quote time.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "USD/BRL",
+      "UUID": "com.danieltostes.meridian.usd",
+      "Tooltip": "Tap for the chart. Turn dial 2 to change the range. Hold briefly for conversion or details, or hold 1.6 seconds for the quote time.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "EUR/USD",
+      "UUID": "com.danieltostes.meridian.eurusd",
+      "Tooltip": "Tap for the chart. Turn dial 2 to change the range. Hold briefly for conversion or details, or hold 1.6 seconds for the quote time.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "BTC/USD",
+      "UUID": "com.danieltostes.meridian.btc",
+      "Tooltip": "Tap for the chart. Turn dial 2 to change the range. Hold briefly for conversion or details, or hold 1.6 seconds for the quote time.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Ibovespa",
+      "UUID": "com.danieltostes.meridian.ibov",
+      "Tooltip": "Tap for the chart. Turn dial 2 to change the range. Hold briefly for conversion or details, or hold 1.6 seconds for the quote time.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Dow Jones Industrial Average",
+      "UUID": "com.danieltostes.meridian.dow",
+      "Tooltip": "Tap for the chart. Turn dial 2 to change the range. Hold briefly for conversion or details, or hold 1.6 seconds for the quote time.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "STOXX Europe 600",
+      "UUID": "com.danieltostes.meridian.stoxx",
+      "Tooltip": "Tap for the chart. Turn dial 2 to change the range. Hold briefly for conversion or details, or hold 1.6 seconds for the quote time.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Gold spot (USD/g)",
+      "UUID": "com.danieltostes.meridian.gold",
+      "Tooltip": "Spot gold in US dollars per gram. Tap for the chart and turn dial 2 to change the range, hold for four decimals or hold 1.6 seconds for the quote time.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Anthropic (ANT)",
+      "UUID": "com.danieltostes.meridian.ant",
+      "Tooltip": "Tap for the chart. Turn dial 2 to change the range. Hold briefly for conversion or details, or hold 1.6 seconds for the quote time.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Berlin date",
+      "UUID": "com.danieltostes.meridian.date",
+      "Tooltip": "Tap for the calendar. Turn dial 2 to zoom and dial 6 to browse. Hold Date for Apple Calendar.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Berlin",
+      "UUID": "com.danieltostes.meridian.berlin",
+      "Tooltip": "Tap for the animated city skyline with weather and music controls. Hold for the calendar in this time zone.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "São Paulo",
+      "UUID": "com.danieltostes.meridian.spcity",
+      "Tooltip": "Tap for the animated city skyline with weather and music controls. Hold for the calendar in this time zone.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "New York",
+      "UUID": "com.danieltostes.meridian.nyc",
+      "Tooltip": "Tap for the animated city skyline with weather and music controls. Hold for the calendar in this time zone.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Home conditions",
+      "UUID": "com.danieltostes.meridian.outside",
+      "Tooltip": "Tap for local weather charts. Dial 2 zooms and dial 6 moves through time. Hold on Home for today or tomorrow. Open-Meteo and CAMS.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Chance of precipitation",
+      "UUID": "com.danieltostes.meridian.rain",
+      "Tooltip": "Tap for local weather charts. Dial 2 zooms and dial 6 moves through time. Hold on Home for today or tomorrow. Open-Meteo and CAMS.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Low and high",
+      "UUID": "com.danieltostes.meridian.range",
+      "Tooltip": "Tap for local weather charts. Dial 2 zooms and dial 6 moves through time. Hold on Home for today or tomorrow. Open-Meteo and CAMS.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "UV index",
+      "UUID": "com.danieltostes.meridian.uv",
+      "Tooltip": "Tap for local weather charts. Dial 2 zooms and dial 6 moves through time. Hold on Home for today or tomorrow. Open-Meteo and CAMS.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "European AQI",
+      "UUID": "com.danieltostes.meridian.air",
+      "Tooltip": "Tap for local weather charts. Dial 2 zooms and dial 6 moves through time. Hold on Home for today or tomorrow. Open-Meteo and CAMS.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "macOS Focus",
+      "UUID": "com.danieltostes.meridian.focus",
+      "Tooltip": "Toggle Do Not Disturb using the Meridian Focus shortcut.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Timer, time and FX",
+      "UUID": "com.danieltostes.meridian.dial",
+      "Tooltip": "Turn to set a timer, press to start or pause. Tap the strip or hold to reset.",
+      "Controllers": [
+        "Encoder"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/dial",
+          "ShowTitle": false
+        }
+      ],
+      "Encoder": {
+        "layout": "layout.json",
+        "Icon": "images/dial",
+        "TriggerDescription": {
+          "Rotate": "Set minutes, amount or time",
+          "Push": "Start, pause or resume",
+          "Touch": "Reset"
+        }
+      }
+    },
+    {
+      "Name": "Code",
+      "UUID": "com.danieltostes.meridian.code",
+      "Tooltip": "Open Visual Studio Code.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Call",
+      "UUID": "com.danieltostes.meridian.call",
+      "Tooltip": "Open OBSBOT Center for a camera check.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Notes",
+      "UUID": "com.danieltostes.meridian.notes",
+      "Tooltip": "Open Apple Notes.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Keep Awake",
+      "UUID": "com.danieltostes.meridian.awake",
+      "Tooltip": "Keep your Mac and display awake for one hour. Press again to cancel.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Mac mic",
+      "UUID": "com.danieltostes.meridian.mic",
+      "Tooltip": "Turn for volume, press for mute. Touch the chart strip for more market data or news.",
+      "Controllers": [
+        "Encoder"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/mic",
+          "ShowTitle": false
+        }
+      ],
+      "Encoder": {
+        "layout": "layout.json",
+        "Icon": "images/mic",
+        "TriggerDescription": {
+          "Rotate": "Adjust level",
+          "Push": "Mute or unmute",
+          "Touch": "Mute on Home, explore on charts"
+        }
+      }
+    },
+    {
+      "Name": "Mac output",
+      "UUID": "com.danieltostes.meridian.output",
+      "Tooltip": "Turn for volume on Home or Codex. In a full view, turn for chart range, calendar zoom or city.",
+      "Controllers": [
+        "Encoder"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/output",
+          "ShowTitle": false
+        }
+      ],
+      "Encoder": {
+        "layout": "layout.json",
+        "Icon": "images/output",
+        "TriggerDescription": {
+          "Rotate": "Volume, range, zoom or city",
+          "Push": "Mute or reset chart range",
+          "Touch": "Mute on Home, explore on charts"
+        }
+      }
+    },
+    {
+      "Name": "All audio",
+      "UUID": "com.danieltostes.meridian.mix",
+      "Tooltip": "Turn for volume, press for mute. Touch the chart strip for more market data or news.",
+      "Controllers": [
+        "Encoder"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/mix",
+          "ShowTitle": false
+        }
+      ],
+      "Encoder": {
+        "layout": "layout.json",
+        "Icon": "images/mix",
+        "TriggerDescription": {
+          "Rotate": "Adjust level",
+          "Push": "Mute or unmute",
+          "Touch": "Mute on Home, explore on charts"
+        }
+      }
+    },
+    {
+      "Name": "Slack audio",
+      "UUID": "com.danieltostes.meridian.slack",
+      "Tooltip": "Turn for volume, press for mute. Touch the chart strip for more market data or news.",
+      "Controllers": [
+        "Encoder"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/slack",
+          "ShowTitle": false
+        }
+      ],
+      "Encoder": {
+        "layout": "layout.json",
+        "Icon": "images/slack",
+        "TriggerDescription": {
+          "Rotate": "Adjust level",
+          "Push": "Mute or unmute",
+          "Touch": "Mute on Home, explore on charts"
+        }
+      }
+    },
+    {
+      "Name": "Chrome audio",
+      "UUID": "com.danieltostes.meridian.chrome",
+      "Tooltip": "Turn for volume, press for mute. Touch the chart strip for more market data or news.",
+      "Controllers": [
+        "Encoder"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/chrome",
+          "ShowTitle": false
+        }
+      ],
+      "Encoder": {
+        "layout": "layout.json",
+        "Icon": "images/chrome",
+        "TriggerDescription": {
+          "Rotate": "Adjust level",
+          "Push": "Mute or unmute",
+          "Touch": "Mute on Home, explore on charts"
+        }
+      }
+    },
+    {
+      "Name": "Recap",
+      "UUID": "com.danieltostes.meridian.recap",
+      "Tooltip": "Add an unsent recap request to the open conversation. Hold to copy the prompt instead.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Usage",
+      "UUID": "com.danieltostes.meridian.usage",
+      "Tooltip": "Tap to cycle through remaining usage, reset time and usage consumed on the key. Hold to refresh.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Model",
+      "UUID": "com.danieltostes.meridian.model",
+      "Tooltip": "Cycle through available model choices in the active ChatGPT window.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Effort",
+      "UUID": "com.danieltostes.meridian.effort",
+      "Tooltip": "Cycle through available effort levels in the active ChatGPT window.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Speed",
+      "UUID": "com.danieltostes.meridian.speed",
+      "Tooltip": "Open the native picker and use its speed control if available.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Meridian chart",
+      "UUID": "com.danieltostes.meridian.chart",
+      "Controllers": [
+        "Keypad"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "VisibleInActionsList": false,
+      "States": [
+        {
+          "Image": "images/scrub",
+          "ShowTitle": false
+        }
+      ],
+      "Tooltip": "Explore the calendar or tap a chart key or the skyline Back key to return."
+    },
+    {
+      "Name": "Chart cursor",
+      "UUID": "com.danieltostes.meridian.scrub",
+      "Controllers": [
+        "Encoder"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "VisibleInActionsList": false,
+      "States": [
+        {
+          "Image": "images/scrub",
+          "ShowTitle": false
+        }
+      ],
+      "Tooltip": "Turn to browse time. Press to return to now.",
+      "Encoder": {
+        "layout": "layout.json",
+        "Icon": "images/scrub",
+        "TriggerDescription": {
+          "Rotate": "Browse time",
+          "Push": "Latest reading",
+          "Touch": "Latest reading"
+        }
+      }
+    },
+    {
+      "Name": "ChatGPT",
+      "UUID": "com.danieltostes.meridian.gpt",
+      "Tooltip": "Bring ChatGPT forward.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/key",
+          "ShowTitle": false
+        }
+      ],
+      "VisibleInActionsList": false
+    },
+    {
+      "Name": "Desktop",
+      "UUID": "com.danieltostes.meridian.desk",
+      "Tooltip": "Show or restore the desktop.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/key",
+          "ShowTitle": false
+        }
+      ],
+      "VisibleInActionsList": false
+    },
+    {
+      "Name": "New chat",
+      "UUID": "com.danieltostes.meridian.chat",
+      "Tooltip": "Open a new conversation in the desktop app.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/key",
+          "ShowTitle": false
+        }
+      ],
+      "VisibleInActionsList": false
+    },
+    {
+      "Name": "Dictate",
+      "UUID": "com.danieltostes.meridian.dictate",
+      "Tooltip": "Use the voice input control in the active app.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/key",
+          "ShowTitle": false
+        }
+      ],
+      "VisibleInActionsList": false
+    },
+    {
+      "Name": "Stop",
+      "UUID": "com.danieltostes.meridian.stop",
+      "Tooltip": "Stop the current response in the foreground desktop app.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "Icon": "images/category",
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "images/key",
+          "ShowTitle": false
+        }
+      ],
+      "VisibleInActionsList": false
+    }
+  ],
+  "Profiles": [
+    {
+      "Name": "profiles/meridian-day",
+      "DeviceType": 13,
+      "Readonly": true,
+      "AutoInstall": false,
+      "DontAutoSwitchWhenInstalled": true
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+QUARTET   /   PUBLIC BETA 2.1.0   /   APPLE SILICON MAC
+Elgato Stream Deck + XL   ·   36 keys and six dials
+
+BEFORE YOU INSTALL
+
+Use macOS 14 or later and Stream Deck 8 or later. The helpers are compiled for Apple silicon and signed ad hoc. They have no Developer ID signature or Apple notarization. Gatekeeper may block a downloaded helper. Keep macOS security protections enabled. If blocked, skip the affected feature or use a trusted build. See PRIVACY.md for permissions, local files and network requests.
+
+The Mac volume and performance readers use /usr/bin/python3 from Xcode or the Command Line Tools for Xcode. If these are missing, macOS may offer to install them. The plugins use the Node runtime supplied with Stream Deck.
+
+INSTALL
+
+1. Back up your current profiles in Stream Deck. Installing an existing plugin ID updates it for every profile that uses it.
+2. Extract the ZIP. Open all four .streamDeckPlugin files and confirm each installation in Stream Deck.
+3. Open Quartet.streamDeckProfile and select Quartet · Mac on your Stream Deck + XL.
+4. Press the bottom-right key four times to try Meridian → Afterglow → Atlas → Prism → Meridian. The middle key in Meridian’s bottom row opens the Codex page. Press it again to return.
+
+ON MERIDIAN
+
+• Turn the first two dials to adjust the default mic and output. Press to toggle mute where supported. Verify your actual mic before a call. Dials 3–5 use the Wave Link 3 Personal Mix. Dial 6 controls a timer.
+• Tap Date to explore the calendar. Turn dial 2 to zoom, dial 5 to select events and dial 6 to move through time. Tap a date and then an hour. Back returns home.
+• Hold a city to open its calendar. Tap it for a skyline. The five middle keys in the bottom row control media. From left to right they show player info on the dials, select the previous track, play or pause, select the next track and change repeat. Any other physical key exits the skyline. See Guides/media.md.
+• Tap a reading to see its history. Turn dial 2 to zoom and dial 6 to inspect. Press a graph key to exit. Temperature support depends on the Mac model. FPS requires a compatible game and Metal tools.
+• Tap a weather key for the forecast or hold to switch days. Forecast data comes from Open-Meteo and CAMS. See Guides/settings.md to change the default location from Berlin.
+• Markets use your own local JSON snapshot. Google News RSS is off by default. See Guides/markets.md.
+
+OPTIONAL ACCESS
+
+• Link events requests Full Calendar Access for read-only display. Titles appear as Busy until you opt in. Dates, times and colors remain visible.
+• Media control may need Automation permission for Music or Spotify. Generic media keys and assistant controls may need Accessibility access. Grant only permissions you intend to use.
+• Add Meridian Focus.shortcut in Shortcuts for the Focus key. Keep its name. It toggles Do Not Disturb until turned off.
+• Elgato’s ChatGPT & Codex plugin handles New chat, Dictate and Stop. Recap prepares a draft for review. Holding it replaces the clipboard. Usage requires a supported signed-in Codex CLI.
+
+OTHER PAGES
+
+Play a key on Afterglow. Press dial 5 for Stage or dial 2 to record the instrument. In Atlas, press dial 6 to animate time. In Prism, pick a print, press dial 1 for preview and use Save for PNG and SVG or hold for GIF.

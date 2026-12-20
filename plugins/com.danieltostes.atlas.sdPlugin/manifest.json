@@ -1,0 +1,124 @@
+{
+  "UUID": "com.danieltostes.atlas",
+  "Name": "Atlas",
+  "Version": "2.1.0.0",
+  "Author": "Daniel Tostes",
+  "Category": "Atlas",
+  "CategoryIcon": "images/category",
+  "Icon": "images/plugin",
+  "CodePath": "plugin.js",
+  "SDKVersion": 3,
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "Nodejs": {
+    "Version": "24"
+  },
+  "Description": "Explore sunlight and city lights across 32 keys, connect two places and follow the International Space Station on Stream Deck + XL.",
+  "OS": [
+    {
+      "Platform": "mac",
+      "MinimumVersion": "14"
+    },
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Actions": [
+    {
+      "UUID": "com.danieltostes.atlas.map",
+      "Name": "World map",
+      "Tooltip": "Select a city near the middle of this tile. In Flight, tap for destination or hold for origin.",
+      "Icon": "images/category",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "ShowTitle": false,
+          "Image": "images/map"
+        }
+      ]
+    },
+    {
+      "UUID": "com.danieltostes.atlas.earth",
+      "Name": "Earth",
+      "Tooltip": "Return to Berlin, global zoom and the current time.",
+      "Icon": "images/category",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "ShowTitle": false,
+          "Image": "images/earth"
+        }
+      ]
+    },
+    {
+      "UUID": "com.danieltostes.atlas.route",
+      "Name": "Flight",
+      "Tooltip": "Plot a great-circle route. Press again to leave Flight.",
+      "Icon": "images/category",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "ShowTitle": false,
+          "Image": "images/route"
+        }
+      ]
+    },
+    {
+      "UUID": "com.danieltostes.atlas.iss",
+      "Name": "Orbit",
+      "Tooltip": "Estimate the position and next ground track of the ISS. Press again to leave Orbit.",
+      "Icon": "images/category",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "ShowTitle": false,
+          "Image": "images/iss"
+        }
+      ]
+    },
+    {
+      "UUID": "com.danieltostes.atlas.dial",
+      "Name": "Atlas dial",
+      "Tooltip": "The six positions control city, mode details, zoom, time, date and time lapse.",
+      "Icon": "images/category",
+      "Controllers": [
+        "Encoder"
+      ],
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "ShowTitle": false,
+          "Image": "images/dial"
+        }
+      ],
+      "Encoder": {
+        "Icon": "images/dial",
+        "layout": "layout.json",
+        "TriggerDescription": {
+          "Rotate": "Adjust the displayed setting",
+          "Push": "Use the control",
+          "Touch": "Use the control"
+        }
+      }
+    }
+  ]
+}

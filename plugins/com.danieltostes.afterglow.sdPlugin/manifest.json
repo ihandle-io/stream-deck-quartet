@@ -1,0 +1,124 @@
+{
+  "UUID": "com.danieltostes.afterglow",
+  "Name": "Afterglow",
+  "Version": "2.1.0.0",
+  "Author": "Daniel Tostes",
+  "Category": "Afterglow",
+  "CategoryIcon": "images/category",
+  "Icon": "images/plugin",
+  "CodePath": "plugin.js",
+  "SDKVersion": 3,
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "Nodejs": {
+    "Version": "24"
+  },
+  "Description": "Play three city skylines, make a loop, score a light show and test your musical memory on Stream Deck + XL.",
+  "OS": [
+    {
+      "Platform": "mac",
+      "MinimumVersion": "14"
+    },
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Actions": [
+    {
+      "UUID": "com.danieltostes.afterglow.pad",
+      "Name": "City pad",
+      "Tooltip": "Play a note, edit a step in Studio or repeat a color in Echo.",
+      "Icon": "images/category",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "ShowTitle": false,
+          "Image": "images/key"
+        }
+      ]
+    },
+    {
+      "UUID": "com.danieltostes.afterglow.play",
+      "Name": "Play or stop",
+      "Tooltip": "Start or stop the loop. In Echo, replay the sequence.",
+      "Icon": "images/category",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "ShowTitle": false,
+          "Image": "images/play"
+        }
+      ]
+    },
+    {
+      "UUID": "com.danieltostes.afterglow.studio",
+      "Name": "Studio",
+      "Tooltip": "Switch between the skyline and the loop editor. Hold a step to change its note or accent.",
+      "Icon": "images/category",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "ShowTitle": false,
+          "Image": "images/studio"
+        }
+      ]
+    },
+    {
+      "UUID": "com.danieltostes.afterglow.echo",
+      "Name": "Echo",
+      "Tooltip": "Play the memory game. Press again to leave.",
+      "Icon": "images/category",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "ShowTitle": false,
+          "Image": "images/echo"
+        }
+      ]
+    },
+    {
+      "UUID": "com.danieltostes.afterglow.dial",
+      "Name": "Studio dial",
+      "Tooltip": "The six positions control city, tempo, loop, space, Stage and level.",
+      "Icon": "images/category",
+      "Controllers": [
+        "Encoder"
+      ],
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "ShowTitle": false,
+          "Image": "images/dial"
+        }
+      ],
+      "Encoder": {
+        "Icon": "images/dial",
+        "layout": "layout.json",
+        "TriggerDescription": {
+          "Rotate": "Adjust the displayed setting",
+          "Push": "Use the control",
+          "Touch": "Use the control"
+        }
+      }
+    }
+  ]
+}

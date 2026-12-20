@@ -1,0 +1,28 @@
+# Build and test output
+node_modules/
+dist/
+__pycache__/
+*.py[cod]
+*.log
+tests/offline-test-*/
+*.streamDeckPlugin
+*.zip
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local settings, data, and signing material
+.env
+.env.*
+*.ics
+*.p12
+*.pfx
+*.pem
+*.key
+*.mobileprovision
+.vscode/
+.idea/
+
+settings.json
+markets.json
+*.ics.tmp

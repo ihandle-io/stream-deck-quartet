@@ -1,0 +1,124 @@
+{
+  "UUID": "com.danieltostes.prism",
+  "Name": "Prism",
+  "Version": "2.1.0.0",
+  "Author": "Daniel Tostes",
+  "Category": "Prism",
+  "CategoryIcon": "images/category",
+  "Icon": "images/plugin",
+  "CodePath": "plugin.js",
+  "SDKVersion": 3,
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "Nodejs": {
+    "Version": "24"
+  },
+  "Description": "Turn Stream Deck + XL into a print studio. Mix a collection of 32 designs, add stamps, animate a print and export it as PNG, SVG or GIF.",
+  "OS": [
+    {
+      "Platform": "mac",
+      "MinimumVersion": "14"
+    },
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Actions": [
+    {
+      "UUID": "com.danieltostes.prism.tile",
+      "Name": "Print tile",
+      "Tooltip": "Choose a thumbnail or stamp the picture. Hold to pin a thumbnail or erase a stamp.",
+      "Icon": "images/category",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "ShowTitle": false,
+          "Image": "images/tile"
+        }
+      ]
+    },
+    {
+      "UUID": "com.danieltostes.prism.sheet",
+      "Name": "Grid and edit",
+      "Tooltip": "Switch between the 32 prints and the selected canvas.",
+      "Icon": "images/category",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "ShowTitle": false,
+          "Image": "images/sheet"
+        }
+      ]
+    },
+    {
+      "UUID": "com.danieltostes.prism.mix",
+      "Name": "Remix",
+      "Tooltip": "Vary this print or reshuffle the unpinned gallery. Hold to undo.",
+      "Icon": "images/category",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "ShowTitle": false,
+          "Image": "images/mix"
+        }
+      ]
+    },
+    {
+      "UUID": "com.danieltostes.prism.save",
+      "Name": "Save print",
+      "Tooltip": "Save a PNG and an editable SVG to Pictures/Prism. Hold for a looping GIF.",
+      "Icon": "images/category",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "ShowTitle": false,
+          "Image": "images/save"
+        }
+      ]
+    },
+    {
+      "UUID": "com.danieltostes.prism.dial",
+      "Name": "Prism dial",
+      "Tooltip": "Style, inks, detail, phase, stamp and format. Press the first dial for a live preview on the computer.",
+      "Icon": "images/category",
+      "Controllers": [
+        "Encoder"
+      ],
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "ShowTitle": false,
+          "Image": "images/dial"
+        }
+      ],
+      "Encoder": {
+        "Icon": "images/dial",
+        "layout": "layout.json",
+        "TriggerDescription": {
+          "Rotate": "Adjust the displayed setting",
+          "Push": "Use the control",
+          "Touch": "Use the control"
+        }
+      }
+    }
+  ]
+}

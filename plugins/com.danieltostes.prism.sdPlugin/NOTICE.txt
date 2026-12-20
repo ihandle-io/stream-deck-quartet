@@ -1,0 +1,36 @@
+PRISM  |  COMPONENT NOTICES
+
+Keep THIRD-PARTY.txt and the accompanying license files with this plugin.
+They cover the original components, including the graphics renderer's
+compiled dependencies. Each component retains its own license.
+
+Rendering
+
+Prism includes the unmodified @resvg/resvg-wasm 2.6.2 JavaScript wrapper
+(renamed resvg.cjs) and index_bg.wasm. The wrapper and resvg/usvg source
+are covered by the Mozilla Public License 2.0 in resvg-LICENSE.txt.
+Download the corresponding source and distribution at no charge from
+https://github.com/yisibl/resvg-js/tree/v2.6.2
+https://github.com/zimond/resvg/tree/3495d870
+https://registry.npmjs.org/@resvg/resvg-wasm/-/resvg-wasm-2.6.2.tgz
+
+The WOFF2 decoder source is at https://github.com/yisibl/woff2-rs/tree/88cce4c
+See THIRD-PARTY.txt for the source index, compiler revision, copyright
+notices and license texts, including both tiny-skia crates.
+
+GIF export
+
+gifenc.cjs bundles gifenc 1.0.3 by Matt DesLauriers under the MIT license
+in gifenc-LICENSE.txt. The original, unbundled JavaScript source files
+are available at https://registry.npmjs.org/gifenc/-/gifenc-1.0.3.tgz
+
+The quantizer in src/pnnquant2.js adapts PnnQuant.js.
+Copyright (C) 2004-2019 Mark Tyler and Dmitry Groshev
+Copyright (c) 2018-2021 Miller Cy Chan
+https://github.com/mcychan/PnnQuant.js
+See THIRD-PARTY.txt for the upstream MPL 2.0 terms and LZW encoder credits.
+
+Typeface
+
+The Inter outlines are derived from the Inter Project and remain under
+the SIL Open Font License 1.1 in Inter-OFL.txt.
