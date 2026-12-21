@@ -144,7 +144,7 @@ def stage(src,folder,win):
                 for old,new in [('Activity Monitor','Task Manager'),('Apple Calendar','the calendar'),('Apple Notes','Notepad'),('macOS Focus','Do Not Disturb'),('your Mac','your PC'),('Mac ','PC '),('All audio','Active app'),('Toggle Do Not Disturb using the Meridian Focus shortcut.','Toggle Do Not Disturb or open notification settings.'),('Wave Link Personal Mix','Windows audio sessions')]:
                     s=s.replace(old,new)
                 if s:a[key]=s
-        assert all((out/f).is_file() for f in ['media-win-player.exe','win-desktop.exe','win-audio.exe','win-metrics.exe','win-calendar.cjs'])
+        assert all((out/f).is_file() for f in ['media-win-player.exe','win-desktop.exe','win-audio.exe','win-metrics.exe','win-calendar.cjs','windows/Watch-MeridianFps.exe'])
     target.write_text(json.dumps(m,indent=2,ensure_ascii=False)+'\n',encoding='utf8')
     return out,m
 def build(win,dest,cli=None):
@@ -174,6 +174,7 @@ def build(win,dest,cli=None):
         shutil.copy2(ROOT/doc,target/doc)
     if win:
         shutil.copy2(ROOT/'docs/Windows-Home.png',target/'Example.png')
+        shutil.copy2(PLUGINS/(MER+'.sdPlugin')/'windows/Watch-MeridianFps.exe',target/'Watch-MeridianFps.exe')
     print(target.name,'validated 5 pages, 210 positions and navigation')
 if __name__=='__main__':
     args=argparse.ArgumentParser()

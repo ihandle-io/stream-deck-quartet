@@ -8,8 +8,11 @@ using System.Collections.Generic;
 using System.Management;
 using System.Net.NetworkInformation;
 using System.Runtime.InteropServices;
+using System.Reflection;
 using System.Threading;
 using System.Text;
+using System.Web.Script.Serialization;
+using Microsoft.Win32;
 
 static class MeridianMetrics {
     const string Kernel="kernel32.dll";
@@ -106,6 +109,101 @@ static class MeridianMetrics {
         public long Stamp=Stopwatch.GetTimestamp();
     }
     static volatile Temperatures temps=new Temperatures();
+    // The NVIDIA driver already ships this read-only CLI. Use it when WMI
+    // does not provide a GPU temperature, without loading any sensor driver.
+    static double? NvidiaTemperature(){
+        string system=Environment.GetFolderPath(Environment.SpecialFolder.System);
+        string cli=Path.Combine(system,"nvidia-smi.exe");
+        if(!File.Exists(cli))return null;
+        try {
+            using(var process=new Process()){
+                process.StartInfo=new ProcessStartInfo{
+                    FileName=cli,
+                    Arguments="--query-gpu=temperature.gpu --format=csv,noheader,nounits",
+                    WorkingDirectory=system,
+                    UseShellExecute=false,
+                    CreateNoWindow=true,
+                    RedirectStandardOutput=true,
+                    RedirectStandardError=true
+                };
+                if(!process.Start())return null;
+                if(!process.WaitForExit(2000)){
+                    try{process.Kill();}catch(InvalidOperationException){}
+                    return null;
+                }
+                if(process.ExitCode!=0)return null;
+                double? hottest=null;
+                using(var output=process.StandardOutput){
+                    string line;
+                    while((line=output.ReadLine())!=null){
+                        double value;
+                        if(Double.TryParse(line.Trim(),NumberStyles.Float,CultureInfo.InvariantCulture,out value)
+                            && value>=-50 && value<=180)
+                            hottest=Math.Max(hottest??value,value);
+                    }
+                }
+                return hottest;
+            }
+        }catch(Exception){return null;}
+    }
+    // MSI Center's installed engine exposes its current hardware monitor sample.
+    // When its display is closed, request the same monitoring activation it uses
+    // when opened. No hardware tuning commands or additional drivers are needed.
+    public sealed class MsiSensorSample {
+        public long CurrentTick {get;set;}
+        public int TemperatureCounts {get;set;}
+        public int[] CurTempID {get;set;}
+        public int[] TemperatureValue {get;set;}
+    }
+    static MethodInfo msiSend;
+    static DateTime nextMsiActivation=DateTime.MinValue;
+    static readonly byte[] msiReadSensors={0x05,0x03,0x01,0x08,0x01,0x00,0x00,0x01};
+    static readonly byte[] msiActivateSensors={0x05,0x03,0x01,0x08,0x01,0x00,0x01,0x01,
+        (byte)'D',(byte)'C',(byte)'_',(byte)'L',(byte)'a',(byte)'u',(byte)'n',(byte)'c',(byte)'h'};
+
+    static double? MsiTemperature(){
+        try {
+            int component;
+            using(var registry=RegistryKey.OpenBaseKey(RegistryHive.LocalMachine,RegistryView.Registry32))
+            using(var engine=registry.OpenSubKey(@"SOFTWARE\MSI\MSI Center\Component\Engine")){
+                if(engine==null || !(engine.GetValue("ID") is int))return null;
+                component=(int)engine.GetValue("ID");
+            }
+            if(msiSend==null){
+                string dll=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86),
+                    @"MSI\MSI Center\CS_CommonAPI.dll");
+                if(!File.Exists(dll))return null;
+                var client=Assembly.LoadFrom(dll).GetType("CS_CommonAPI.C_Client");
+                if(client==null)return null;
+                msiSend=client.GetMethod("SendData",new[]{typeof(int),typeof(byte[])});
+                if(msiSend==null)return null;
+            }
+            var response=(byte[])msiSend.Invoke(null,new object[]{component,msiReadSensors});
+            if(response==null||response.Length>1024*1024)return null;
+            int start=Array.IndexOf(response,(byte)'{');
+            if(start<0)return null;
+            string json=Encoding.UTF8.GetString(response,start,response.Length-start).TrimEnd('\0');
+            var sample=new JavaScriptSerializer().Deserialize<MsiSensorSample>(json);
+            long age=DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()-sample.CurrentTick;
+            if(age< -5000||age>15000){
+                if(DateTime.UtcNow>=nextMsiActivation){
+                    nextMsiActivation=DateTime.UtcNow.AddSeconds(30);
+                    msiSend.Invoke(null,new object[]{component,msiActivateSensors});
+                }
+                return null;
+            }
+            if(sample.CurTempID==null||sample.TemperatureValue==null)return null;
+            int count=Math.Min(sample.TemperatureCounts,Math.Min(sample.CurTempID.Length,sample.TemperatureValue.Length));
+            double? cpu=null;
+            for(int i=0;i<count;i++){
+                int id=sample.CurTempID[i]; // MSI CPU temperature IDs 1 and 2.
+                int temperature=sample.TemperatureValue[i];
+                if((id==1||id==2)&&temperature>=5&&temperature<=115)
+                    cpu=Math.Max(cpu??temperature,temperature);
+            }
+            return cpu;
+        }catch(Exception){return null;}
+    }
     static void Sensors(){
         for(;;){
             var t=new Temperatures();
@@ -131,6 +229,8 @@ static class MeridianMetrics {
                 }catch(Exception){}
                 if(t.Cpu.HasValue||t.Gpu.HasValue)break;
             }
+            if(!t.Cpu.HasValue)t.Cpu=MsiTemperature();
+            if(!t.Gpu.HasValue)t.Gpu=NvidiaTemperature();
             temps=t;
             Thread.Sleep(t.Cpu.HasValue||t.Gpu.HasValue?5000:60000);
         }
@@ -199,6 +299,9 @@ static class MeridianMetrics {
         return fields.ToArray();
     }
     sealed class Bucket {public double Milliseconds;public int Frames;}
+    static int Column(string[] columns,string name){
+        return Array.FindIndex(columns,column=>String.Equals(column,name,StringComparison.OrdinalIgnoreCase));
+    }
     sealed class Trace {
         long offset=-1;
         string partial="",header="";
@@ -230,9 +333,9 @@ static class MeridianMetrics {
                 string[] lines=(partial+Encoding.UTF8.GetString(buffer,0,n)).Split('\n');
                 partial=lines[lines.Length-1];if(partial.Length>16384)partial="";
                 string[] cols=Csv(title);
-                int process=Array.IndexOf(cols,"Application"),pid=Array.IndexOf(cols,"ProcessID");
-                int chain=Array.IndexOf(cols,"SwapChainAddress"),ms=Array.IndexOf(cols,"MsBetweenPresents");
-                if(ms<0)ms=Array.IndexOf(cols,"FrameTime");
+                int process=Column(cols,"Application"),pid=Column(cols,"ProcessID");
+                int chain=Column(cols,"SwapChainAddress"),ms=Column(cols,"MsBetweenPresents");
+                if(ms<0)ms=Column(cols,"FrameTime");
                 if(process<0||pid<0||chain<0||ms<0)return null;
                 var buckets=new Dictionary<string,Bucket>();
                 Bucket best=null;

@@ -2,7 +2,7 @@
 
 **Four interactive layouts for Stream Deck + XL** · 36 keys · 6 dials · macOS and Windows
 
-[Get the public beta](https://github.com/ihandle-io/stream-deck-quartet/releases/tag/v2.1.0) · [Mac setup](docs/Mac.txt) · [Windows setup](docs/Windows.txt) · [Permissions](PRIVACY.md) · [Contribute](CONTRIBUTING.md)
+[Get the public beta](https://github.com/ihandle-io/stream-deck-quartet/releases) · [Mac setup](docs/Mac.txt) · [Windows setup](docs/Windows.txt) · [Permissions](PRIVACY.md) · [Contribute](CONTRIBUTING.md)
 
 Tap New York, Berlin or São Paulo to spread its skyline across the Deck. The sky changes with the local sun and weather. Press the waveform to see what’s playing. The next four keys take you back a track, pause or resume, skip ahead and change repeat mode.
 
@@ -33,6 +33,8 @@ Use [Windows setup](docs/Windows.txt) or [Mac setup](docs/Mac.txt). The Windows 
 ### Meridian on Windows
 
 ![Dashboard with synthetic system, quote, weather and audio readings](docs/Windows-Home.png)
+
+Version 2.1.1 adds MSI Center CPU temperature readings, an NVIDIA temperature fallback and an optional PresentMon watcher that keeps recording when a game loses focus. See [audio and performance setup](docs/audio-metrics.md).
 
 Calendar titles appear as **Busy** by default. The home forecast starts in Berlin. Customize both in [settings](docs/settings.md). The nine quote keys read a [local market file](docs/markets.md). The example above uses synthetic prices. News lookups are optional.
 

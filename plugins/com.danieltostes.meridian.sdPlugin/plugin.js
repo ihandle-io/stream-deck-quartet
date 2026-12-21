@@ -30,7 +30,7 @@ function expandWeather(device,id){
   reset();weatherView.open(device,id,state.forecast);
 }
 const calendar=require('./calendar.cjs')({...common,launch:openApp});
-ws.onopen=()=>{ws.send(JSON.stringify({event:opt('registerEvent'),uuid:opt('pluginUUID')}));debug('Registered v2.1.0 '+process.platform+', Node '+process.version)};
+ws.onopen=()=>{ws.send(JSON.stringify({event:opt('registerEvent'),uuid:opt('pluginUUID')}));debug('Registered v2.1.1 '+process.platform+', Node '+process.version)};
 function shutdown(){weatherView?.shutdown();calendar.shutdown();clocks.shutdown?.();core.stop();wave.stop();if(awake)awake.kill();for(const w of workers.values())w.kill();process.exit(0)}
 ws.onclose=shutdown;ws.onerror=()=>{debug('Stream Deck connection closed');shutdown()};
 process.on('SIGTERM',shutdown);process.on('SIGINT',shutdown);

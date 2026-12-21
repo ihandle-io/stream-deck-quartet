@@ -1,6 +1,6 @@
 # Quartet privacy and permissions
 
-Quartet 2.1.0 public beta runs four plugins on your computer. They exchange button events, images and dial updates with the local Stream Deck app. Quartet has no analytics service or developer-operated account server.
+Quartet 2.1.1 public beta runs four plugins on your computer. They exchange button events, images and dial updates with the local Stream Deck app. Quartet has no analytics service or developer-operated account server.
 
 **Before sharing a screen**, check the physical Deck, Stream Deck editor and any preview windows. Calendar blocks, city labels, media information, usage limits and market data may be visible there. You can use the clocks, instrument, globe and print studio without connecting a calendar or an assistant account.
 
@@ -28,7 +28,7 @@ The provider can process titles even when the Deck says **Busy**. By default Mer
 
 **Audio and media.** The mixer reads and changes device levels and mute states. On Windows it also matches process names to audio sessions. On macOS the extra mixer dials communicate with Wave Link on the local computer. After a skyline media key press, the helper can read player, track, artist, playback and repeat information while that view remains open. The Mac helper may check which processes are producing sound. Afterglow records instrument events and synthesizes a WAV file. Neither the mixer nor the instrument records microphone audio.
 
-**Performance and system controls.** The dashboard reads local usage counters, network byte totals, battery status and supported temperature sensors. Its history stays in memory for up to six hours. FPS can use a foreground game’s Metal readings on Mac or a designated PresentMon CSV on Windows. System keys can launch apps, change Do Not Disturb or prevent sleep temporarily. Mac Focus can read the local Do Not Disturb status and invokes the Meridian Focus shortcut on a key press. Windows can launch your custom shortcuts from the Meridian Apps folder. Keep only trusted shortcuts there.
+**Performance and system controls.** The dashboard reads local usage counters, network byte totals, battery status and supported temperature sensors, including compatible MSI Center and NVIDIA driver sensors. Its history stays in memory for up to six hours. FPS can use a foreground game’s Metal readings on Mac or a designated PresentMon CSV on Windows. If you run the optional Windows game watcher, it captures frame intervals for games locally, including while they are in the background. Its CSV contains application names, process IDs and frame data. System keys can launch apps, change Do Not Disturb or prevent sleep temporarily. Mac Focus can read the local Do Not Disturb status and invokes the Meridian Focus shortcut on a key press. Windows can launch your custom shortcuts from the Meridian Apps folder. Keep only trusted shortcuts there.
 
 **Permissions.** macOS can ask for Calendars, Automation or Accessibility permissions. Accessibility permits control of other apps. Only approve helpers and actions you trust. Revoke these permissions in System Settings → Privacy & Security. On Windows, desktop controls use the current user’s session. Desktop automation and endpoint volume changes can affect other apps. No feature requires disabling system security protections.
 
@@ -39,6 +39,7 @@ The provider can process titles even when the Deck says **Busy**. By default Mer
 | Optional settings | `~/Library/Application Support/Meridian/settings.json` | `%APPDATA%\Meridian\settings.json` |
 | Calendar and app overrides | Calendar permissions and Shortcuts are managed by macOS | `%APPDATA%\Meridian\calendar` and `%APPDATA%\Meridian\Apps` |
 | Meridian status log | `~/Library/Logs/Meridian` | `%LOCALAPPDATA%\Meridian\Logs` |
+| Optional game watcher and frame data | — | `%LOCALAPPDATA%\Meridian\PresentMon` |
 | Afterglow studio settings and best score | `~/Library/Application Support/Afterglow` | `%LOCALAPPDATA%\Afterglow`, also used for the Stage WebView2 profile |
 | Atlas orbit cache | `~/Library/Caches/AtlasDeck` | `%LOCALAPPDATA%\AtlasDeck\Cache` |
 | Prism gallery | `~/Library/Application Support/PrismDeck` | `%LOCALAPPDATA%\PrismDeck` |

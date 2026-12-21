@@ -1,4 +1,4 @@
-# Engineering notes for Quartet 2.1.0 public beta
+# Engineering notes for Quartet 2.1.1 public beta
 
 ## Package layout
 

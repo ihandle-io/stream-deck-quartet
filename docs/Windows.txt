@@ -1,11 +1,11 @@
-QUARTET   /   PUBLIC BETA 2.1.0   /   WINDOWS 11 x64
+QUARTET   /   PUBLIC BETA 2.1.1   /   WINDOWS 11 x64
 Elgato Stream Deck + XL   ·   36 keys and six dials
 
 BEFORE YOU INSTALL
 
 Use Stream Deck 8 or later and .NET Framework 4.8 or later. The custom Windows executables ship precompiled and unsigned. Windows or organizational policy may block them. Use your standard account and keep security protections enabled. If blocked, skip the affected feature or consult your administrator. See PRIVACY.md for permissions, local files and network requests.
 
-The Windows packages were developed and checked on a Mac. Live audio, UI automation, calendar integration, media controls and physical Deck behavior still need verification on a Windows PC.
+The updated Windows performance helpers were tested with MSI Center, an NVIDIA GPU and a live PresentMon game capture. Other Windows hardware, UI automation, calendar integration, media controls and physical Deck behavior still need further verification.
 
 INSTALL
 

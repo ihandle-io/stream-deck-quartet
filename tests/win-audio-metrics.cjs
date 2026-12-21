@@ -4,6 +4,7 @@
 // and samples counters. Even in that mode this test never sends an audio write.
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
+const os=require('node:os'),readline=require('node:readline');
 const {EventEmitter,once}=require('node:events');
 const {PassThrough}=require('node:stream');
 const {setTimeout:sleep}=require('node:timers/promises');
@@ -13,14 +14,14 @@ const audio=require(path.join(root,'win-audio.cjs'));
 const worker=require(path.join(root,'win-metrics.cjs'));
 const ids=['mic','output','mix','slack','chrome'];
 
-function checkPortable(name){
+function checkPortable(name,subsystem=3){
   const b=fs.readFileSync(path.join(root,name+'.exe'));
   assert.equal(b.toString('ascii',0,2),'MZ');
   const pe=b.readUInt32LE(60);
   assert.equal(b.readUInt32LE(pe),0x4550);
   const optional=pe+24;
   assert.equal(b.readUInt16LE(optional),0x10b);
-  assert.equal(b.readUInt16LE(optional+68),3,'Expected console helper');
+  assert.equal(b.readUInt16LE(optional+68),subsystem,'Unexpected helper subsystem');
   const cli=b.readUInt32LE(optional+96+14*8);
   assert.ok(cli>0);
   for(let n=0;n<b.readUInt16LE(pe+6);n++){
@@ -36,6 +37,7 @@ function checkPortable(name){
 
 async function offline(){
   checkPortable('win-audio');checkPortable('win-metrics');
+  checkPortable('windows/Watch-MeridianFps',2);
   const processes=[],commands=[],last={};
   function launch(file,args,opts){
     assert.equal(file,path.join(root,'win-audio.exe'));
@@ -92,6 +94,35 @@ async function offline(){
   console.log('PASS AnyCPU headers, mock Core Audio bridge, polling, error handling, metrics and FPS routing');
 }
 
+async function fpsFixture(){
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'meridian-fps-'));
+  const csv=path.join(dir,'frames.csv');
+  const file=fs.openSync(csv,'w');
+  // PresentMon 2.6.1 uses lower-case "ms" in its v1 CSV header.
+  fs.writeSync(file,'Application,ProcessID,SwapChainAddress,msBetweenPresents\n');
+  const fps=spawn(path.join(root,'win-metrics.exe'),['fps'],{cwd:root,windowsHide:true,
+    env:{...process.env,MERIDIAN_PRESENTMON_CSV:csv,MERIDIAN_PRESENTMON_APP:''}});
+  const closed=once(fps,'close');
+  const lines=readline.createInterface({input:fps.stdout});
+  const timeout=setTimeout(()=>fps.kill(),8000);
+  try{
+    let samples=0,reading=null;
+    for await(const line of lines){
+      const row=JSON.parse(line);
+      if(samples++===0){
+        assert.equal(row.fps,null);
+        fs.writeSync(file,'game.exe,123,0x1,16.6667\n'.repeat(60));
+      }else if(Number.isFinite(row.fps)){
+        reading=row.fps;break;
+      }
+    }
+    assert.ok(reading!==null&&Math.abs(reading-60)<0.1,'Live mixed-case CSV should produce 60 FPS');
+  }finally{
+    clearTimeout(timeout);lines.close();fps.kill();await closed;
+    fs.closeSync(file);fs.rmSync(dir,{recursive:true,force:true});
+  }
+}
+
 async function windows(){
   assert.equal(process.platform,'win32','Use --windows-read-only on Windows only');
   const helper=spawn(path.join(root,'win-audio.exe'),[],{cwd:root,windowsHide:true});
@@ -118,6 +149,7 @@ async function windows(){
     }
     assert.ok(data.includes('\n'));
   }finally{clearTimeout(stop);metrics.kill()}
+  await fpsFixture();
   console.log('PASS read-only Windows endpoint discovery and native counters');
 }
 offline().then(()=>process.argv.includes('--windows-read-only')?windows():undefined).catch(e=>{console.error(e);process.exitCode=1});
