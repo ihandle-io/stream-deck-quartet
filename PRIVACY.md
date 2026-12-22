@@ -1,6 +1,6 @@
 # Quartet privacy and permissions
 
-Quartet 2.1.1 public beta runs four plugins on your computer. They exchange button events, images and dial updates with the local Stream Deck app. Quartet has no analytics service or developer-operated account server.
+Quartet 2.1.2 public beta runs four plugins on your computer. They exchange button events, images and dial updates with the local Stream Deck app. Quartet has no analytics service or developer-operated account server.
 
 **Before sharing a screen**, check the physical Deck, Stream Deck editor and any preview windows. Calendar blocks, city labels, media information, usage limits and market data may be visible there. You can use the clocks, instrument, globe and print studio without connecting a calendar or an assistant account.
 
@@ -12,6 +12,7 @@ Quartet 2.1.1 public beta runs four plugins on your computer. They exchange butt
 | Skyline clocks | While viewing a city skyline | Open-Meteo receives that city’s fixed coordinates and requested forecast fields. |
 | Atlas | When using ISS mode | CelesTrak or SatNOGS receives a request for satellite 25544. Pass estimates use the selected city on the computer. |
 | Market news | Only with `marketNews` set to `true` | Google News RSS receives a predefined search query for the selected market and regional language settings. Opening a link uses your browser. |
+| Optional Windows market updater | After enabling its scheduled task, at sign-in and every ten minutes | Yahoo Finance, AwesomeAPI, Frankfurter, Coinbase Exchange, XAUS, B3, STOXX, Autario and Market History may receive instrument symbols, historical date ranges, intervals and ordinary request metadata. |
 | Assistant usage | When the Usage key is visible and a compatible CLI is available | The local Codex CLI can contact OpenAI using your existing sign-in to retrieve account usage limits. Quartet does not request conversation history for this feature. |
 
 The providers can see your network address and normal request metadata. Meridian does not use your device location. Use city-center coordinates instead of a home address. Quotes and chart points come from a local JSON file that you choose. Quartet does not upload that file, calendar contents, instrument recordings or prints to these providers.
@@ -40,6 +41,7 @@ The provider can process titles even when the Deck says **Busy**. By default Mer
 | Calendar and app overrides | Calendar permissions and Shortcuts are managed by macOS | `%APPDATA%\Meridian\calendar` and `%APPDATA%\Meridian\Apps` |
 | Meridian status log | `~/Library/Logs/Meridian` | `%LOCALAPPDATA%\Meridian\Logs` |
 | Optional game watcher and frame data | — | `%LOCALAPPDATA%\Meridian\PresentMon` |
+| Optional market update scripts, snapshot and error log | — | `%APPDATA%\Meridian` |
 | Afterglow studio settings and best score | `~/Library/Application Support/Afterglow` | `%LOCALAPPDATA%\Afterglow`, also used for the Stage WebView2 profile |
 | Atlas orbit cache | `~/Library/Caches/AtlasDeck` | `%LOCALAPPDATA%\AtlasDeck\Cache` |
 | Prism gallery | `~/Library/Application Support/PrismDeck` | `%LOCALAPPDATA%\PrismDeck` |
@@ -50,6 +52,6 @@ The Mac calendar reader sends results through a temporary private pipe. Status l
 
 ## Turning features off
 
-Quit Stream Deck before changing the files. Remove the settings file to restore defaults, including hidden event titles and disabled news. To stop reading calendar data, revoke calendar permission on Mac or remove the supplied ICS and Outlook opt-in files on Windows. Remove the optional Focus shortcut in Shortcuts if you no longer use it.
+Quit Stream Deck before changing the files. Remove the settings file to restore defaults, including hidden event titles and disabled news. To stop reading calendar data, revoke calendar permission on Mac or remove the supplied ICS and Outlook opt-in files on Windows. Remove the optional Focus shortcut in Shortcuts if you no longer use it. Disable or delete the separate Meridian Market Updates task in Task Scheduler to stop quote-provider requests.
 
 Uninstall the profile and plugins through Stream Deck. To clear separate local data, review the folders above and remove only the files you no longer need. Back up any wanted gallery, recordings or prints first. Keep user settings, market snapshots and calendar exports out of public repositories and support attachments.

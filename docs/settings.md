@@ -48,6 +48,6 @@ Setting `showEventTitles` to `true` allows event names on the keys and dial disp
 
 ## Markets
 
-Set `marketFile` to the absolute path of a trusted local JSON snapshot. Use a local drive, escape Windows backslashes in JSON, and expand any home-directory shortcut yourself. URLs, UNC shares and relative paths are rejected. The settings file holds a path, never an API key. See [market files](markets.md) for the expected format.
+Set `marketFile` to the absolute path of a trusted local JSON snapshot. Use a local drive, escape Windows backslashes in JSON, and expand any home-directory shortcut yourself. URLs, UNC shares and relative paths are rejected. The settings file holds a path, never an API key. See [market files](markets.md) for the expected format and the optional Windows quote updater.
 
 Set `marketNews` to `true` only if you want the optional Google News RSS lookup for market topics. The query identifies a market topic. Your quote file stays local.

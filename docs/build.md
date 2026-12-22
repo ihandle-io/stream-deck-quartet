@@ -1,4 +1,4 @@
-# Engineering notes for Quartet 2.1.1 public beta
+# Engineering notes for Quartet 2.1.2 public beta
 
 ## Package layout
 
@@ -36,6 +36,7 @@ Use Node 24 and run `npm ci` followed by `npm test`. Installation of development
 - Windows routing tests use a disposable process, a sample ICS file and mocked native calls. Mac routing tests use temporary modules and simulated events. Check the real hardware separately.
 - Creative tests cover rendering and export formats. The optional `tests/creative-audio.cjs` can compare PCM from the two packaged synths using a .NET 8 host on Apple silicon.
 - Native Windows checks are opt-in. The [acceptance checklist](windows-controls.md) covers controls and app integration. The optional `node tests/win-audio-metrics.cjs --windows-read-only` polls real audio and performance devices on Windows.
+- `tests/market-updater.cjs` exercises the optional Windows quote updater with synthetic responses, including delayed quotes, historical retention and fallback behavior. The Windows ZIP includes a separate optional setup folder.
 
 Windows live playback, user interface automation, calendars, media sessions and physical hardware remain unverified on Windows. Tests on a development Mac do not establish fresh-install behavior under security quarantine. Keep a backup of existing profiles before testing updates.
 

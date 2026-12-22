@@ -36,6 +36,8 @@ Use [Windows setup](docs/Windows.txt) or [Mac setup](docs/Mac.txt). The Windows 
 
 Version 2.1.1 adds MSI Center CPU temperature readings, an NVIDIA temperature fallback and an optional PresentMon watcher that keeps recording when a game loses focus. See [audio and performance setup](docs/audio-metrics.md).
 
+Version 2.1.2 includes an optional Windows market updater with intraday currencies, stock and index samples, Bitcoin and gold. See [market updater setup](docs/markets.md).
+
 Calendar titles appear as **Busy** by default. The home forecast starts in Berlin. Customize both in [settings](docs/settings.md). The nine quote keys read a [local market file](docs/markets.md). The example above uses synthetic prices. News lookups are optional.
 
 Weather data by [Open-Meteo](https://open-meteo.com/). Air quality from CAMS ENSEMBLE via Open-Meteo. See [attribution and service terms](docs/THIRD-PARTY.md) before deploying the weather integration commercially.

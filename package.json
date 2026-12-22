@@ -1,6 +1,6 @@
 {
   "name": "stream-deck-quartet",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "private": true,
   "description": "Meridian, Afterglow, Atlas and Prism for the Stream Deck + XL",
   "engines": {

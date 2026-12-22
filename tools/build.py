@@ -175,6 +175,10 @@ def build(win,dest,cli=None):
     if win:
         shutil.copy2(ROOT/'docs/Windows-Home.png',target/'Example.png')
         shutil.copy2(PLUGINS/(MER+'.sdPlugin')/'windows/Watch-MeridianFps.exe',target/'Watch-MeridianFps.exe')
+        market=target/'Market Updates'
+        market.mkdir(exist_ok=True)
+        for name in ('Setup-MarketUpdates.ps1','update-markets.cjs','launch-market-updates.vbs'):
+            shutil.copy2(ROOT/'tools/market-updates'/name,market/name)
     print(target.name,'validated 5 pages, 210 positions and navigation')
 if __name__=='__main__':
     args=argparse.ArgumentParser()

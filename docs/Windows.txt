@@ -1,4 +1,4 @@
-QUARTET   /   PUBLIC BETA 2.1.1   /   WINDOWS 11 x64
+QUARTET   /   PUBLIC BETA 2.1.2   /   WINDOWS 11 x64
 Elgato Stream Deck + XL   ·   36 keys and six dials
 
 BEFORE YOU INSTALL
@@ -22,7 +22,7 @@ ON MERIDIAN
 • Hold a city to open its calendar. Tap it for a skyline. The five middle keys in the bottom row control media. From left to right they show player info on the dials, select the previous track, play or pause, select the next track and change repeat. Any other physical key exits the skyline. See Guides/media.md.
 • Tap a reading for its history. Turn dial 2 to zoom and dial 6 to inspect. Press a graph key to exit.
 • Tap a weather key for the forecast or hold to switch days. Forecast data comes from Open-Meteo and CAMS. See Guides/settings.md to change the default location from Berlin. The PC shortcut opens MSN Weather for Berlin unless you supply a weather.lnk override.
-• Markets use your own local JSON snapshot. Google News RSS is off by default. See Guides/markets.md.
+• Markets use a local JSON snapshot. The optional Market Updates folder contains a setup script for intraday FX, stock and index quotes, Bitcoin and gold. See Guides/markets.md. Google News RSS is off by default.
 • ChatGPT and Codex controls depend on the desktop app’s accessible controls. Recap prepares a draft. Holding it replaces the clipboard. Usage requires a signed-in Codex CLI. Do Not Disturb opens Settings and tries the visible toggle. See Guides/windows-controls.md.
 
 OTHER PAGES
